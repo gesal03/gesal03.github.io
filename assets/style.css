@@ -671,8 +671,11 @@ td.right {
     font-size: 0.8125rem;
   }
 
-  pre {
+  /* 화면에서만 줄을 바꾸고, 복사하면 원래 한 줄 그대로다 */
+  pre:not(.mermaid) {
     padding: 1rem;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
   }
 
   /* 긴 주소가 든 표({.stack})는 한 줄을 한 묶음으로 쌓는다 */
