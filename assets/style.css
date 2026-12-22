@@ -42,6 +42,10 @@ h3 {
   text-wrap: balance;
 }
 
+.nowrap {
+  white-space: nowrap;
+}
+
 h1 {
   margin: 0;
   font-size: clamp(1.625rem, 1.3rem + 1.6vw, 2.125rem);
@@ -308,6 +312,10 @@ main {
   background: #cdbdf5;
 }
 
+.cover-detour {
+  background: #9cc3ff;
+}
+
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -380,6 +388,10 @@ main {
 
 .gate-stop {
   animation: gate-stop 4s ease-in-out infinite;
+}
+
+.detour-ball {
+  animation: detour 5s var(--ease) infinite;
 }
 
 .pulse-line {
@@ -574,6 +586,34 @@ main {
 
   70%,
   100% {
+    transform: none;
+  }
+}
+
+@keyframes detour {
+  0%,
+  8% {
+    transform: none;
+  }
+
+  28%,
+  48% {
+    transform: translate(112px, 42px);
+  }
+
+  72%,
+  88% {
+    opacity: 1;
+    transform: translate(112px, -42px);
+  }
+
+  94% {
+    opacity: 0;
+    transform: translate(112px, -42px);
+  }
+
+  95% {
+    opacity: 0;
     transform: none;
   }
 }
