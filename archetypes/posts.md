@@ -3,7 +3,7 @@ title: "증상과 해결이 보이는 제목 (제품명)"
 date: {{ .Date }} # 올리는 날이 아니라 실제로 작업한 날
 draft: true
 review: true # 화면에 "초안" 표시. 다 고치면 지운다
-# 표지 그림: queue, timer, swap, pile, leak, pulse 중 하나 (layouts/_partials/covers/)
+# 표지 그림: queue, timer, swap, pile, leak, shutter, crash, stall, pulse 중 하나 (layouts/_partials/covers/)
 cover: pulse
 summary_box:
   problem: ""
