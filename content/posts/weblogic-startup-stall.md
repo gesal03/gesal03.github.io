@@ -3,7 +3,6 @@ title: "WebLogic 기동이 2분 늦어진 이유"
 description: "Thread Dump로 Java Agent의 로그 파일 조회가 원인임을 확인했다"
 date: 2026-10-23
 draft: false
-review: true
 area: WAS
 cover: stall
 summary_box:

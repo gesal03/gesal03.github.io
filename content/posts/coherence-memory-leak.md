@@ -3,7 +3,6 @@ title: "Full GC 후에도 메모리가 줄지 않은 이유"
 description: "GC 로그와 dump로 Coherence MapEvent 객체 누수를 찾아 패치했다"
 date: 2026-09-15
 draft: false
-review: true
 area: WAS
 cover: leak
 summary_box:
