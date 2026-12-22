@@ -12,7 +12,8 @@
 | `content/about.md` | 소개 페이지 |
 | `archetypes/` | 글 양식. `posts`는 장애 분석, `experiment`는 실험 |
 | `layouts/` | HTML 틀 |
-| `assets/style.css` | 디자인 |
+| `assets/style.css` | 디자인과 등장 효과 |
+| `assets/motion.js` | 누른 카드의 표지와 제목이 글 화면으로 이어지는 화면 전환 |
 | `hugo.toml` | 블로그 이름, 소개 문장 등 설정 |
 | `.github/workflows/deploy.yml` | 자동 배포 |
 
@@ -33,7 +34,8 @@ hugo server -D                                         # 초안까지 미리보�
 ```
 
 - `draft: true`인 글은 배포되지 않습니다. 공개할 때 `false`로 바꿉니다.
-- `featured: 1`~`3`을 적으면 첫 화면의 대표 글에 그 순서로 나옵니다.
-- 그림은 `mermaid` 코드 블록으로 그립니다. 휴대폰에서도 읽히게 세로 방향(`flowchart TD`)을 씁니다.
+- `summary_box`의 `result`는 첫 화면 카드에서 제목 아래에도 나옵니다.
+- `cover`에 표지 그림 이름을 적습니다. 새 그림은 `layouts/_partials/covers/`에 SVG로 추가하고, 배경색과 움직임은 `assets/style.css`에 적습니다.
+- 본문 그림은 `mermaid` 코드 블록으로 그립니다. 휴대폰에서도 읽히게 세로 방향(`flowchart TD`)을 씁니다.
 - 소개 페이지의 `todo` 칸은 미리보기에만 보이고 배포되지 않습니다.
 - `sample-*.md`는 화면 확인용 예시라서 항상 초안으로 둡니다.

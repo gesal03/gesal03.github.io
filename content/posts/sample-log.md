@@ -2,7 +2,7 @@
 title: "[예시] 로그가 하루에 100GB씩 쌓이던 이유 찾기 (제품명)"
 date: 2026-10-23
 draft: true
-# 대표 글이 아닌 글
+cover: pile
 summary_box:
   result: 하루 로그 100GB에서 2GB로 감소 (예시 숫자)
 ---

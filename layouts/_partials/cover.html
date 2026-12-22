@@ -1,0 +1,7 @@
+{{- /* 글의 표지 그림. front matter의 cover에 적은 이름을 _partials/covers/에서 찾고, 없으면 pulse를 쓴다. */ -}}
+{{- $name := .Params.cover | default "pulse" -}}
+<span class="cover cover-{{ $name }}">
+  <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+    {{ partial (printf "covers/%s.html" $name) . }}
+  </svg>
+</span>

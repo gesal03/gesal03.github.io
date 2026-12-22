@@ -2,7 +2,7 @@
 title: "[예시] 요청이 몰리면 멈추던 서버, 대기 순서를 바꿔 해결하기 (제품명)"
 date: 2026-12-04
 draft: true
-featured: 1
+cover: queue
 summary_box:
   problem: 요청이 몰리는 시간마다 화면이 멈춤 (예시 문장)
   cause: 느린 작업 하나가 모든 처리 자리를 차지함

@@ -2,7 +2,7 @@
 title: "[예시] 패치 뒤 접속이 안 되던 서버, 인증서 순서를 고쳐 해결하기 (제품명)"
 date: 2026-11-06
 draft: true
-featured: 3
+cover: swap
 summary_box:
   result: 패치 후 막혔던 접속을 30분 만에 복구 (예시 숫자)
 ---

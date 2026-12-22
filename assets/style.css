@@ -1,18 +1,21 @@
 :root {
   --bg: #fff;
-  --surface: #f4f4f4;
-  --text: #1a1a1a;
-  --muted: #5e5e5e;
-  --line: #d9d9d9;
+  --surface: #f3f4f6;
+  --text: #17181a;
+  --muted: #5b5f66;
+  --line: #e3e5e8;
+  --point: #1557ff;
+  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --bg: #151515;
-    --surface: #222;
-    --text: #e8e8e8;
-    --muted: #a6a6a6;
-    --line: #3a3a3a;
+    --bg: #131416;
+    --surface: #1f2124;
+    --text: #eeeff1;
+    --muted: #a4a8b0;
+    --line: #303338;
+    --point: #7da2ff;
   }
 }
 
@@ -21,7 +24,7 @@
 }
 
 body {
-  max-width: 45rem;
+  max-width: 70rem;
   margin: 0 auto;
   padding: 0 1.25rem 6rem;
   background: var(--bg);
@@ -95,25 +98,27 @@ time {
   background: var(--bg);
 }
 
+/* 글과 소개는 한 줄이 너무 길지 않게 좁힌다 */
+main {
+  max-width: 42.5rem;
+  margin: 0 auto;
+}
+
 /* 상단 메뉴 */
 .site-header {
   display: flex;
   flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 1.5rem;
-  padding: 1.25rem 0;
-  margin-bottom: 3rem;
+  padding: 0.875rem 0;
+  margin-bottom: 2.5rem;
 }
 
 .site-header a {
-  display: inline-block;
-  padding: 0.5rem 0;
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
   text-decoration: none;
-}
-
-.site-header a:hover,
-.site-header a[aria-current] {
-  text-decoration: underline;
 }
 
 .site-name {
@@ -125,72 +130,247 @@ time {
   gap: 1.5rem;
 }
 
+.site-header nav a {
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.875rem) / 0 2px no-repeat;
+  transition: background-size 0.35s var(--ease);
+}
+
+.site-header nav a:hover,
+.site-header nav a[aria-current] {
+  background-size: 100% 2px;
+}
+
 /* 첫 화면 */
+.home main {
+  max-width: none;
+}
+
+.intro {
+  padding-bottom: 2.5rem;
+}
+
+.intro h1 {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+}
+
 .intro p {
-  margin-top: 1rem;
+  margin: 0.75rem 0 0;
   color: var(--muted);
 }
 
-.featured,
-.all-posts {
+.cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 1.75rem;
+  margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.featured li {
-  padding: 1.25rem 0;
-  border-top: 1px solid var(--line);
+/* 글이 홀수 개면 최신 글을 두 칸으로 넓혀 빈칸을 없앤다 */
+.cards li:first-child:nth-last-child(odd) {
+  grid-column: 1 / -1;
 }
 
-.featured h3 {
-  margin: 0;
-  font-size: 1.1875rem;
+.cards li:first-child:nth-last-child(odd) .cover {
+  aspect-ratio: 2 / 1;
 }
 
-.featured p {
-  margin: 0.375rem 0 0;
+.card {
+  display: block;
+  text-decoration: none;
+}
+
+.card h2 {
+  margin: 1.25rem 0 0;
+  font-size: 1.3125rem;
+}
+
+/* 마우스를 올리면 제목 밑줄이 왼쪽부터 그어지고 표지가 조금 커진다 */
+.card h2 span {
+  background: linear-gradient(currentColor, currentColor) 0 100% / 0 2px no-repeat;
+  transition: background-size 0.5s var(--ease);
+}
+
+.card:is(:hover, :focus-visible) h2 span {
+  background-size: 100% 2px;
+}
+
+.card:is(:hover, :focus-visible) .cover svg {
+  transform: scale(1.06);
+}
+
+.card p {
+  margin: 0.375rem 0;
   color: var(--muted);
 }
 
-.featured a,
-.all-posts a {
-  text-decoration-color: transparent;
+/* 표지 그림 */
+.cover {
+  display: block;
+  overflow: hidden;
+  aspect-ratio: 16 / 10;
+  border-radius: 1.25rem;
 }
 
-.featured a:hover,
-.all-posts a:hover {
-  text-decoration-color: currentColor;
+.cover svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.7s var(--ease);
 }
 
-.all-posts li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 1.5rem;
-  padding: 0.625rem 0;
-  border-top: 1px solid var(--line);
+.cover-queue {
+  background: #ffd34d;
+}
+
+.cover-timer {
+  background: #9cc3ff;
+}
+
+.cover-swap {
+  background: #ffa38c;
+}
+
+.cover-pile {
+  background: #a5e0cf;
+}
+
+.cover-pulse {
+  background: #cdbdf5;
+}
+
+.queue-flow {
+  animation: queue-flow 1.6s linear infinite;
+}
+
+.queue-busy {
+  animation: queue-busy 6.4s infinite alternate;
+}
+
+.timer-sweep {
+  stroke-dasharray: 100;
+  stroke-dashoffset: 30;
+  animation: timer-sweep 5s linear infinite;
+}
+
+.swap-left {
+  animation: swap-left 4s var(--ease) infinite alternate;
+}
+
+.swap-right {
+  animation: swap-right 4s var(--ease) infinite alternate;
+}
+
+.pile-bar {
+  transform-box: fill-box;
+  transform-origin: bottom;
+  animation: pile 6s var(--ease) infinite;
+  animation-delay: calc(var(--n) * 160ms);
+}
+
+.pulse-line {
+  stroke-dasharray: 100;
+  animation: pulse 4s var(--ease) infinite;
+}
+
+@keyframes queue-flow {
+  to {
+    transform: translateX(80px);
+  }
+}
+
+@keyframes queue-busy {
+  0%,
+  60% {
+    fill: #17181a;
+  }
+
+  75%,
+  100% {
+    fill: #fff;
+  }
+}
+
+@keyframes timer-sweep {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  70%,
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes swap-left {
+  0%,
+  30% {
+    transform: none;
+  }
+
+  60%,
+  100% {
+    transform: translateX(112px);
+  }
+}
+
+@keyframes swap-right {
+  0%,
+  30% {
+    transform: none;
+  }
+
+  60%,
+  100% {
+    transform: translateX(-112px);
+  }
+}
+
+@keyframes pile {
+  0%,
+  10%,
+  85%,
+  100% {
+    transform: scaleY(0.12);
+  }
+
+  60% {
+    transform: none;
+  }
+}
+
+@keyframes pulse {
+  from {
+    stroke-dashoffset: 100;
+  }
+
+  60%,
+  to {
+    stroke-dashoffset: 0;
+  }
 }
 
 /* 글 */
 .page-header {
-  margin-bottom: 2rem;
+  margin-bottom: 2.25rem;
 }
 
 .page-header time {
   display: block;
-  margin-top: 0.75rem;
+  margin-top: 1rem;
 }
 
 .summary-box {
   margin-bottom: 3rem;
-  padding: 1.25rem 1.5rem;
+  padding: 1.375rem 1.5rem;
   background: var(--surface);
-  border-top: 2px solid var(--text);
+  border-radius: 1rem;
 }
 
 .summary-box h2 {
-  margin: 0 0 0.75rem;
-  font-size: 1.0625rem;
+  margin: 0 0 0.625rem;
+  font-size: 1.125rem;
 }
 
 .summary-box dl {
@@ -199,7 +379,7 @@ time {
 
 .summary-box dl div {
   display: grid;
-  grid-template-columns: 6.5rem 1fr;
+  grid-template-columns: 6rem minmax(0, 1fr);
   padding: 0.25rem 0;
   line-height: 1.65;
 }
@@ -210,6 +390,44 @@ time {
 
 .summary-box dd {
   margin: 0;
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  margin-top: 2.5rem;
+  color: var(--point);
+  font-weight: 600;
+}
+
+.post .cover {
+  margin-bottom: 2.25rem;
+  aspect-ratio: 2 / 1;
+}
+
+/* 글을 얼마나 읽었는지 맨 위에 보여준다. 지원하지 않는 브라우저에서는 보이지 않는다 */
+.progress {
+  position: fixed;
+  z-index: 1;
+  inset: 0 0 auto;
+  height: 3px;
+  background: var(--point);
+  transform: scaleX(0);
+  transform-origin: left;
+}
+
+@supports (animation-timeline: scroll()) {
+  .progress {
+    animation: fill linear;
+    animation-timeline: scroll();
+  }
+}
+
+@keyframes fill {
+  to {
+    transform: none;
+  }
 }
 
 .prose li {
@@ -230,12 +448,14 @@ code {
 
 code {
   padding: 0.125em 0.375em;
+  border-radius: 0.25rem;
 }
 
 pre {
   margin: 0 0 1.5rem;
   padding: 1rem 1.25rem;
   overflow-x: auto;
+  border-radius: 0.75rem;
   line-height: 1.6;
 }
 
@@ -300,24 +520,59 @@ td.right {
   margin-top: 1.5rem;
 }
 
-@media (max-width: 36rem) {
+@media (max-width: 40rem) {
+  .cards {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2.5rem;
+  }
+
+  .cards li:first-child:nth-last-child(odd) .cover {
+    aspect-ratio: 16 / 10;
+  }
+
   .site-header {
     margin-bottom: 1.5rem;
   }
 
   .summary-box {
-    padding: 1rem;
+    padding: 1.125rem 1.25rem;
   }
 
   .summary-box dl div {
-    grid-template-columns: 5.5rem 1fr;
+    grid-template-columns: 5.25rem minmax(0, 1fr);
   }
+}
 
-  .all-posts li {
-    display: block;
+/* 첫 화면의 등장 효과. --n은 나타나는 순서다 */
+.rise {
+  animation: rise 0.8s var(--ease) backwards;
+  animation-delay: calc(var(--n) * 80ms);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
   }
+}
 
-  .all-posts time {
-    display: block;
+/* 글에서 돌아왔을 때는 다시 나타나는 효과를 넣지 않는다 (motion.js) */
+.returned .rise {
+  animation: none;
+}
+
+/* 페이지 사이를 넘기는 속도. 켜고 끄는 규칙은 baseof.html에 있다 */
+::view-transition-group(*) {
+  animation-duration: 0.5s;
+  animation-timing-function: var(--ease);
+}
+
+/* 기기에서 움직임 줄이기를 켠 사람에게는 모두 끈다 */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation: none !important;
+    transition: none !important;
   }
 }

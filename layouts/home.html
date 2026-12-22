@@ -1,40 +1,26 @@
 {{ define "main" }}
-{{- $posts := where site.RegularPages "Section" "posts" }}
-{{- $featured := first 3 (sort (where $posts "Params.featured" "gt" 0) "Params.featured") }}
-<section class="intro">
+<section class="intro rise" style="--n: 0">
   <h1>{{ site.Params.headline }}</h1>
   <p>{{ site.Params.intro }}</p>
 </section>
 
-{{- with $featured }}
-<section>
-  <h2>대표 글</h2>
-  <ol class="featured">
-    {{- range . }}
-    <li>
-      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+{{- with (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+<ul class="cards">
+  {{- range $i, $post := . }}
+  {{- /* 글이 많아져도 아래쪽 글이 늦게 나타나지 않게 순서를 8에서 멈춘다 */}}
+  <li class="rise" style="--n: {{ math.Min (add $i 2) 8 }}">
+    <a class="card" href="{{ .RelPermalink }}">
+      {{ partial "cover.html" . }}
+      <h2><span>{{ .Title }}</span></h2>
       {{- with .Params.summary_box.result }}
       <p>{{ . }}</p>
       {{- end }}
-    </li>
-    {{- end }}
-  </ol>
-</section>
-{{- end }}
-
-<section>
-  <h2>전체 글</h2>
-  {{- with $posts.ByDate.Reverse }}
-  <ul class="all-posts">
-    {{- range . }}
-    <li>
-      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
       {{ partial "date.html" . }}
-    </li>
-    {{- end }}
-  </ul>
-  {{- else }}
-  <p>첫 글을 준비하고 있습니다.</p>
+    </a>
+  </li>
   {{- end }}
-</section>
+</ul>
+{{- else }}
+<p class="rise" style="--n: 2">첫 글을 준비하고 있습니다.</p>
+{{- end }}
 {{ end }}
