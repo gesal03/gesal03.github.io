@@ -2,7 +2,7 @@
 title: "[예시] 대기 시간 설정은 정말 적힌 대로 동작할까 (제품명)"
 date: 2026-11-20
 draft: true
-featured: 2
+cover: timer
 summary_box:
   question: 설정한 대기 시간이 실제와 같은가 (예시 문장)
   method: 응답을 일부러 늦춘 서버에 값을 바꿔 가며 요청

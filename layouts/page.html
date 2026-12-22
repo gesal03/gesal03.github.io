@@ -1,14 +1,23 @@
 {{ define "main" }}
-<article>
+{{- if eq .Section "posts" }}
+<div class="progress" aria-hidden="true"></div>
+{{- end }}
+<article{{ if eq .Section "posts" }} class="post"{{ end }}>
   <header class="page-header">
     <h1>{{ .Title }}</h1>
     {{- if eq .Section "posts" }}
     {{ partial "date.html" . }}
     {{- end }}
   </header>
+  {{- if eq .Section "posts" }}
+  {{ partial "cover.html" . }}
+  {{- end }}
   {{ partial "summary-box.html" . }}
   <div class="prose">
     {{ .Content }}
   </div>
+  {{- if eq .Section "posts" }}
+  <a class="back" href="/">전체 글 보기</a>
+  {{- end }}
 </article>
 {{ end }}
