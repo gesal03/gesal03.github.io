@@ -764,6 +764,28 @@ pre.mermaid:not([data-processed]) {
   visibility: hidden;
 }
 
+/* 소개 페이지의 기간과 두 칸 목록 */
+.period {
+  margin-top: -0.25rem;
+  color: var(--muted);
+  font-size: 0.9375rem;
+}
+
+.prose dl {
+  display: grid;
+  grid-template-columns: 6.5rem 1fr;
+  gap: 0.625rem 1rem;
+  margin: 0;
+}
+
+.prose dt {
+  color: var(--muted);
+}
+
+.prose dd {
+  margin: 0;
+}
+
 .table-scroll {
   margin-bottom: 1.5rem;
   overflow-x: auto;

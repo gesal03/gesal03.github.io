@@ -1,33 +1,47 @@
 ---
-title: 소개
-draft: true
-description: 미들웨어 엔지니어 소개와 다룬 기술
+title: 이현승
+description: 미들웨어 엔지니어
+draft: false
 ---
 
-웹 서버와 WAS를 현장에서 지원하는 미들웨어 엔지니어입니다. 장애가 나면 로그와 덤프로 원인을 확인하고, 다시 생기지 않게 조치합니다.
-
-## 다룬 기술
-
-| 분야 | 제품 |
-|---|---|
-| WEB | Apache HTTP Server, Oracle HTTP Server |
-| WAS | WebLogic, Tomcat |
-| APM | Jennifer |
-
-{{< todo >}}
 ## 경력
 
-[채울 내용] 근무 기간, 맡은 일, 회사 이름 공개 여부
+### 미들웨어 엔지니어
 
-## 대표 경험
+2026.06 ~
+{.period}
 
-[채울 내용] 숫자로 말할 수 있는 일 2~3가지
+WEB/WAS 구축, 패치, 장애 분석
 
-## 자격증과 교육
+### 스캡쳐(Scapture)
 
-[채울 내용] 없으면 이 칸은 지움
+2024.06 ~ 2025
+{.period}
 
-## 연락
+스포츠 하이라이트 자동 제작 서비스. 누적 회원 수 2,500명+, 월평균 영상 8만 개+
 
-[채울 내용] 공개해도 되는 연락 방법
-{{< /todo >}}
+- **백엔드 서버 설계 및 개발**: API 약 165개 단독 설계·구현
+- **하이라이트 제작 서버 개발**: OpenCV → FFmpeg 전환으로 CPU 사용률 80% → 3%
+- **네트워크 인프라 구축 및 운영**: OpenVPN 사설망, Grafana + Prometheus 모니터링
+
+## 기술 스택
+
+Middleware
+: WEB, WAS, APM
+
+Backend
+: Java/Spring, Python/Django
+
+Data
+: MySQL, Redis
+
+Infra
+: AWS, Linux, Grafana
+
+## 수상 내역
+
+2025.03
+: We Start-up 창업기업 공모전 우수상 (성북구청)
+
+2024.08
+: 기술창업 아이디어 경진대회 우수상 (서울창조경제혁신센터)
