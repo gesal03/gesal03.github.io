@@ -1,9 +1,10 @@
 ---
-title: "Plug-in 타임아웃이 10초를 넘긴 이유"
+title: "WebLogic Plug-in 타임아웃이 10초를 넘긴 이유"
 description: "ConnectTimeoutSecs와 재시도 횟수의 관계를 장애 세 가지로 측정했다"
 date: 2026-07-06
 draft: false
 area: WEB
+products: [WebLogic, OHS]
 cover: timer
 summary_box:
   problem: "`ConnectTimeoutSecs`를 10초로 설정했는데 연결 지연 상황에서 22초를 기다렸다"

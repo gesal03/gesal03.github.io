@@ -4,6 +4,7 @@ description: "User-Agent로 AI Agent를 구분하고, 기존 접근 제한을 �
 date: 2026-12-22
 draft: false
 area: WEB
+products: [Apache]
 cover: gate
 summary_box:
   problem: 사용자의 접속은 허용하면서 AI Agent가 보내는 요청만 차단할 수 있는지 문의를 받았다
