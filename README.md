@@ -39,6 +39,7 @@ hugo server -D                                         # 초안까지 미리보�
 - `hugo.toml`의 `searchable`이 `false`인 동안에는 검색 결과에 나오지 않습니다. 주소를 아는 사람은 볼 수 있습니다.
 - `summary_box`의 `result`는 첫 화면 카드에서 제목 아래에도 나옵니다.
 - `cover`에 표지 그림 이름을 적습니다. 새 그림은 `layouts/_partials/covers/`에 SVG로 추가하고, 배경색과 움직임은 `assets/style.css`에 적습니다.
+- 긴 주소가 들어가 휴대폰에서 넘치는 표는 바로 아래 줄에 `{.stack}`을 적으면 휴대폰에서 세로로 쌓입니다.
 - 본문 그림은 `mermaid` 코드 블록으로 그립니다. 휴대폰에서도 읽히게 세로 방향(`flowchart TD`)을 씁니다.
 - 소개 페이지의 `todo` 칸은 미리보기에만 보이고 배포되지 않습니다.
 - `sample-*.md`는 화면 확인용 예시라서 항상 초안으로 둡니다.
