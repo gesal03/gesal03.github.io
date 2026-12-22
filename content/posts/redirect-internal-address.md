@@ -3,7 +3,6 @@ title: "Apache 리다이렉트에 내부 서버 주소가 노출된 이유"
 description: "UseCanonicalName과 ServerName 설정이 만든 내부 주소 노출을 공통 설정 세 줄로 해결했다"
 date: 2026-12-11
 draft: false
-review: true
 area: WEB
 cover: shutter
 summary_box:

@@ -3,7 +3,6 @@ title: "IBM JDK JIT 컴파일러 크래시 우회하기"
 description: "OPatch와 Tomcat에서 발생한 크래시를 `-Xjit:exclude`로 우회했다"
 date: 2026-12-04
 draft: false
-review: true
 area: WAS
 cover: crash
 summary_box:
