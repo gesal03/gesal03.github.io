@@ -4,6 +4,7 @@ description: "OPatch와 Tomcat에서 발생한 크래시를 `-Xjit:exclude`로 �
 date: 2026-12-04
 draft: false
 area: WAS
+products: [IBM JDK, Tomcat]
 cover: crash
 summary_box:
   problem: OPatch가 패치 중 dump를 남기고 중단됐고, 다른 시스템의 Tomcat은 기동 후 javacore를 남겼다

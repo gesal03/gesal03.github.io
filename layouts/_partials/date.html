@@ -1,2 +1,3 @@
 {{ with .Params.area }}<span class="area">{{ . }}</span> {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
+{{- range .Params.products }} <span class="product">{{ . }}</span>{{ end }}
 {{- if .Params.review }} <span class="review">초안</span>{{ end }}

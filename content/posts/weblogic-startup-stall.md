@@ -4,6 +4,7 @@ description: "Thread Dump로 Java Agent의 로그 파일 조회가 원인임을 
 date: 2026-10-23
 draft: false
 area: WAS
+products: [WebLogic]
 cover: stall
 summary_box:
   problem: WebLogic을 기동하면 첫 로그가 출력되기까지 약 2분 20초가 걸렸다

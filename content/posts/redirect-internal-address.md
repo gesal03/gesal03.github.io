@@ -4,6 +4,7 @@ description: "UseCanonicalName과 ServerName 설정이 만든 내부 주소 노�
 date: 2026-12-11
 draft: false
 area: WEB
+products: [Apache, OHS]
 cover: shutter
 summary_box:
   problem: "Trailing Slash 리다이렉트 응답의 `Location` 헤더에 내부 서버 이름과 포트가 노출됐다"

@@ -4,6 +4,7 @@ description: "GC 로그와 dump로 Coherence MapEvent 객체 누수를 찾아 �
 date: 2026-09-15
 draft: false
 area: WAS
+products: [WebLogic, Coherence]
 cover: leak
 summary_box:
   problem: Full GC 후에도 Heap이 회수되지 않아 서버를 재기동해야 했다. 회수율 72.4% → 0.4%
