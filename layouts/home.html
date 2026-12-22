@@ -13,7 +13,7 @@
       {{ partial "cover.html" . }}
       <h2><span>{{ .Title }}</span></h2>
       {{- with .Params.summary_box.result }}
-      <p>{{ . }}</p>
+      <p>{{ . | markdownify }}</p>
       {{- end }}
       {{ partial "date.html" . }}
     </a>

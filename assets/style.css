@@ -249,6 +249,18 @@ main {
   background: #9cc3ff;
 }
 
+.cover-shutter {
+  background: #ffa38c;
+}
+
+.cover-crash {
+  background: #a5e0cf;
+}
+
+.cover-stall {
+  background: #ffd34d;
+}
+
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -292,6 +304,27 @@ main {
   transform-origin: center;
   animation: leak-freed 5s infinite;
   animation-delay: calc(var(--n) * 0.4s);
+}
+
+.shutter-panel {
+  animation: shutter 6s var(--ease) infinite;
+}
+
+.crash-run {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: crash 3.6s ease-in infinite;
+}
+
+.stall-cursor {
+  animation: stall-cursor 1s steps(1) infinite;
+}
+
+.stall-line {
+  transform-box: fill-box;
+  transform-origin: left;
+  animation: stall-line 8s var(--ease) infinite;
+  animation-delay: calc(var(--n) * 0.25s);
 }
 
 .pulse-line {
@@ -391,6 +424,63 @@ main {
   78%,
   100% {
     transform: none;
+  }
+}
+
+@keyframes shutter {
+  0%,
+  35% {
+    transform: translateY(-160px);
+  }
+
+  55%,
+  92% {
+    transform: none;
+  }
+
+  100% {
+    transform: translateY(-160px);
+  }
+}
+
+@keyframes crash {
+  55% {
+    opacity: 1;
+    transform: translateX(164px);
+  }
+
+  62%,
+  94% {
+    opacity: 0;
+    transform: translateX(164px) scale(1.7);
+  }
+
+  95% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes stall-cursor {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes stall-line {
+  0%,
+  55% {
+    transform: scaleX(0);
+  }
+
+  62%,
+  94% {
+    transform: none;
+  }
+
+  98%,
+  100% {
+    transform: scaleX(0);
   }
 }
 
