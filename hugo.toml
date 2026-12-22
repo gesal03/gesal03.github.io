@@ -1,13 +1,13 @@
 baseURL = "https://gesal03.github.io/"
-title = "gesal03 기술 블로그"
+title = "Techxi"
 locale = "ko-KR"
 timeZone = "Asia/Seoul"
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  headline = "장애 원인을 끝까지 찾는 미들웨어 엔지니어"
-  intro = "WebLogic, Tomcat, Apache, OHS를 쓰는 현장에서 겪은 장애와 직접 해본 실험을 기록합니다."
+  headline = "Middleware Engineer" # 첫 화면 제목이자 링크를 공유할 때의 설명
   searchable = false # true로 바꾸면 Google 같은 검색 결과에 나올 수 있다
+  areas = ["WEB", "WAS"] # 첫 화면의 분류 버튼. 글이 없는 분류는 나오지 않는다
   github = "https://github.com/gesal03"
 
 # 표 아래에 {.stack}처럼 클래스를 붙일 수 있게 한다

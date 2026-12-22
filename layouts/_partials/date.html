@@ -1,2 +1,2 @@
-<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
+{{ with .Params.area }}<span class="area">{{ . }}</span> {{ end }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006. 1. 2." }}</time>
 {{- if .Params.review }} <span class="review">초안</span>{{ end }}

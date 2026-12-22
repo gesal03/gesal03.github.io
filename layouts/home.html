@@ -1,25 +1,38 @@
 {{ define "main" }}
 <section class="intro rise" style="--n: 0">
   <h1>{{ site.Params.headline }}</h1>
-  <p>{{ site.Params.intro }}</p>
 </section>
 
 {{- with (where site.RegularPages "Section" "posts").ByDate.Reverse }}
+{{- $posts := . }}
+{{- $areas := slice }}
+{{- range site.Params.areas }}
+  {{- if where $posts "Params.area" . }}{{ $areas = $areas | append . }}{{ end }}
+{{- end }}
+{{- if gt (len $areas) 1 }}
+<div class="filter rise" style="--n: 1" role="group" aria-label="분류">
+  <button type="button" aria-pressed="true" value="">전체</button>
+  {{- range $areas }}
+  <button type="button" aria-pressed="false" value="{{ . }}">{{ . }}</button>
+  {{- end }}
+</div>
+{{- end }}
 <ul class="cards">
   {{- range $i, $post := . }}
   {{- /* 글이 많아져도 아래쪽 글이 늦게 나타나지 않게 순서를 8에서 멈춘다 */}}
-  <li class="rise" style="--n: {{ math.Min (add $i 2) 8 }}">
+  <li class="rise" data-area="{{ .Params.area }}" style="--n: {{ math.Min (add $i 2) 8 }}">
     <a class="card" href="{{ .RelPermalink }}">
       {{ partial "cover.html" . }}
       <h2><span>{{ .Title }}</span></h2>
-      {{- with .Params.summary_box.result }}
-      <p>{{ . | markdownify }}</p>
-      {{- end }}
       {{ partial "date.html" . }}
     </a>
   </li>
   {{- end }}
 </ul>
+{{- /* 카드가 그려지기 전에 주소의 분류를 적용해야 해서 defer를 쓰지 않는다 */}}
+{{- with resources.Get "filter.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}"></script>
+{{- end }}
 {{- else }}
 <p class="rise" style="--n: 2">첫 글을 준비하고 있습니다.</p>
 {{- end }}

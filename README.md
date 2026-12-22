@@ -1,4 +1,4 @@
-# gesal03.github.io
+# Techxi
 
 미들웨어 장애 분석과 실험을 기록하는 기술 블로그입니다. https://gesal03.github.io
 
@@ -14,6 +14,7 @@
 | `layouts/` | HTML 틀 |
 | `assets/style.css` | 디자인과 등장 효과 |
 | `assets/motion.js` | 누른 카드의 표지와 제목이 글 화면으로 이어지는 화면 전환 |
+| `assets/filter.js` | 첫 화면에서 분류별로 카드 골라 보기 |
 | `hugo.toml` | 블로그 이름, 소개 문장 등 설정 |
 | `.github/workflows/deploy.yml` | 자동 배포 |
 
@@ -37,7 +38,8 @@ hugo server -D                                         # 초안까지 미리보�
 - `review: true`인 글은 배포되지만 날짜 옆에 "초안"이라고 표시됩니다.
 - `date`에는 올리는 날이 아니라 실제로 작업한 날을 적습니다.
 - `hugo.toml`의 `searchable`이 `false`인 동안에는 검색 결과에 나오지 않습니다. 주소를 아는 사람은 볼 수 있습니다.
-- `summary_box`의 `result`는 첫 화면 카드에서 제목 아래에도 나옵니다.
+- `description`은 화면에는 나오지 않고, 링크를 공유할 때 설명으로 쓰입니다.
+- `area`에 분류(WEB, WAS)를 적으면 첫 화면의 버튼으로 골라 볼 수 있습니다. 새 분류는 `hugo.toml`의 `areas`에 추가합니다.
 - `cover`에 표지 그림 이름을 적습니다. 새 그림은 `layouts/_partials/covers/`에 SVG로 추가하고, 배경색과 움직임은 `assets/style.css`에 적습니다.
 - 긴 주소가 들어가 휴대폰에서 넘치는 표는 바로 아래 줄에 `{.stack}`을 적으면 휴대폰에서 세로로 쌓입니다.
 - 본문 그림은 `mermaid` 코드 블록으로 그립니다. 휴대폰에서도 읽히게 세로 방향(`flowchart TD`)을 씁니다.

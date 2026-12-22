@@ -88,6 +88,12 @@ time {
   white-space: nowrap;
 }
 
+.area {
+  margin-right: 0.375rem;
+  font-size: 0.9375rem;
+  font-weight: 600;
+}
+
 .review {
   margin-left: 0.5rem;
   padding: 0.125rem 0.5rem;
@@ -116,7 +122,6 @@ main {
 /* 상단 메뉴 */
 .site-header {
   display: flex;
-  flex-wrap: wrap;
   justify-content: space-between;
   gap: 0 1.5rem;
   padding: 0.875rem 0;
@@ -130,8 +135,17 @@ main {
   text-decoration: none;
 }
 
-.site-name {
-  font-weight: 700;
+/* 이름은 택시 지붕등처럼 노란 판에 얹는다 */
+.site-header .site-name {
+  align-self: center;
+  min-height: 0;
+  padding: 0 0.75rem;
+  border-radius: 0.625rem 0.625rem 0.25rem 0.25rem;
+  background: #ffd34d;
+  color: #17181a;
+  font-size: 1.1875rem;
+  font-weight: 800;
+  letter-spacing: -0.01em;
 }
 
 .site-header nav {
@@ -162,9 +176,39 @@ main {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
 }
 
-.intro p {
-  margin: 0.75rem 0 0;
+/* 분류 버튼 */
+.filter {
+  display: flex;
+  gap: 1.5rem;
+  margin-bottom: 1.25rem;
+}
+
+.filter button {
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  border: 0;
+  background: linear-gradient(currentColor, currentColor) 0 calc(50% + 0.9375rem) / 0 2px no-repeat;
   color: var(--muted);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-size 0.35s var(--ease), color 0.35s;
+}
+
+.filter button:hover,
+.filter button[aria-pressed="true"] {
+  color: var(--text);
+}
+
+.filter button[aria-pressed="true"] {
+  background-size: 100% 2px;
+}
+
+@media (scripting: none) {
+  .filter {
+    display: none;
+  }
 }
 
 .cards {
@@ -191,7 +235,7 @@ main {
 }
 
 .card h2 {
-  margin: 1.25rem 0 0;
+  margin: 1.25rem 0 0.375rem;
   font-size: 1.3125rem;
 }
 
@@ -207,11 +251,6 @@ main {
 
 .card:is(:hover, :focus-visible) .cover svg {
   transform: scale(1.06);
-}
-
-.card p {
-  margin: 0.375rem 0;
-  color: var(--muted);
 }
 
 /* 표지 그림 */
@@ -723,6 +762,7 @@ td.right {
   }
 
   .site-header {
+    gap: 1rem;
     margin-bottom: 1.5rem;
   }
 
@@ -751,6 +791,11 @@ td.right {
 /* 글에서 돌아왔을 때는 다시 나타나는 효과를 넣지 않는다 (motion.js) */
 .returned .rise {
   animation: none;
+}
+
+/* 움직이는 동안에도 버튼을 누를 수 있게 한다 */
+::view-transition {
+  pointer-events: none;
 }
 
 /* 페이지 사이를 넘기는 속도. 켜고 끄는 규칙은 baseof.html에 있다 */
