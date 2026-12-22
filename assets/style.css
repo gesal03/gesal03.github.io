@@ -327,10 +327,6 @@ main {
   background: #9cc3ff;
 }
 
-.cover-taxi {
-  background: #ffd34d;
-}
-
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -407,14 +403,6 @@ main {
 
 .detour-ball {
   animation: detour 5s var(--ease) infinite;
-}
-
-.taxi-road {
-  animation: taxi-road 0.9s linear infinite;
-}
-
-.taxi-car {
-  animation: taxi-car 0.45s ease-in-out infinite alternate;
 }
 
 .pulse-line {
@@ -641,18 +629,6 @@ main {
   }
 }
 
-@keyframes taxi-road {
-  to {
-    transform: translateX(-40px);
-  }
-}
-
-@keyframes taxi-car {
-  to {
-    transform: translateY(-2px);
-  }
-}
-
 @keyframes pulse {
   from {
     stroke-dashoffset: 100;
@@ -788,198 +764,69 @@ pre.mermaid:not([data-processed]) {
   visibility: hidden;
 }
 
-/* 소개 */
-.about .cover {
-  aspect-ratio: 5 / 2;
+/* 소개. 왼쪽 좁은 칸에 날짜나 분류, 오른쪽에 내용을 둔다 */
+.about h1 {
+  margin-top: 1rem;
+  font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
 }
 
-.about :is(ol, ul, dl, dd, p) {
+.about section {
+  margin-top: 4.5rem;
+}
+
+.about h2 {
+  margin: 0;
+  padding-bottom: 0.875rem;
+  border-bottom: 1px solid var(--text);
+  font-size: 1.125rem;
+}
+
+.about h3 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+
+.about :is(dl, dd, ul, p) {
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
-.about h3 {
-  margin: 0;
-  font-size: 1.1875rem;
+.about dl > div {
+  display: grid;
+  grid-template-columns: 9.5rem minmax(0, 1fr);
+  padding: 1.75rem 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.about .period {
+.about dl > div:last-child {
+  border-bottom: 0;
+}
+
+.about .compact > div {
+  padding: 0.875rem 0;
+}
+
+.about dt,
+.about p {
   color: var(--muted);
-  font-size: 0.9375rem;
+}
+
+.about dt {
   font-variant-numeric: tabular-nums;
 }
 
-/* 경력은 정류장이 있는 노선처럼 보여준다 */
-.career > li {
-  position: relative;
-  padding: 0 0 2.5rem 2.25rem;
-}
-
-.career > li:last-child {
-  padding-bottom: 0;
-}
-
-.career > li::before {
-  content: "";
-  position: absolute;
-  top: 0.3125rem;
-  left: 0;
-  z-index: 1;
-  box-sizing: border-box;
-  width: 1.125rem;
-  height: 1.125rem;
-  border: 4px solid var(--text);
-  border-radius: 50%;
-  background: var(--bg);
-}
-
-.career > li:first-child::before {
-  background: #ffd34d;
-}
-
-.career > li:not(:last-child)::after {
-  content: "";
-  position: absolute;
-  top: 1rem;
-  bottom: -0.5rem;
-  left: 0.4375rem;
-  width: 4px;
-  background: var(--text);
-  transform-origin: top;
-}
-
-.career .period {
-  margin-bottom: 0.5rem;
-}
-
-.points {
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.about .points {
+.about ul {
   margin-top: 1.25rem;
 }
 
-.points li {
-  padding: 1.125rem;
-  border-radius: 1rem;
-  color: #17181a;
-  font-size: 0.9375rem;
-  line-height: 1.55;
+.about li + li {
+  margin-top: 0.875rem;
 }
 
-.points strong {
+.about b {
   display: block;
-  margin-bottom: 0.75rem;
-  font-size: 1.5rem;
-  line-height: 1.3;
-  letter-spacing: -0.02em;
-  white-space: nowrap;
-}
-
-.points b {
-  display: block;
-}
-
-.point-blue {
-  background: #9cc3ff;
-}
-
-.point-coral {
-  background: #ffa38c;
-}
-
-.point-mint {
-  background: #a5e0cf;
-}
-
-.skills > div {
-  display: grid;
-  grid-template-columns: 7.5rem minmax(0, 1fr);
-  padding: 0.625rem 0;
-}
-
-.skills dt {
-  padding-top: 0.25rem;
-  color: var(--muted);
-}
-
-.skills dd {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-}
-
-.skills span {
-  padding: 0.25rem 0.75rem;
-  border-radius: 0.625rem;
-  background: var(--surface);
-  font-weight: 500;
-}
-
-.skills > div:first-child span {
-  background: #ffd34d;
-  color: #17181a;
-}
-
-.awards {
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0.75rem;
-}
-
-.awards li {
-  padding: 1.25rem;
-  border-radius: 1rem;
-  background: var(--surface);
-}
-
-.awards h3 {
-  margin: 0.875rem 0 0.25rem;
-  font-size: 1.0625rem;
-}
-
-.prize {
-  display: inline-block;
-  padding: 0.125rem 0.625rem;
-  border-radius: 0.5rem;
-  background: #ffd34d;
-  color: #17181a;
-  font-size: 0.9375rem;
-  font-weight: 700;
-}
-
-/* 화면에 들어올 때 노선이 그어지고 칸이 떠오른다. 모르는 브라우저에서는 그냥 보인다 */
-@supports (animation-timeline: view()) {
-  .career > li::after {
-    animation: line-grow linear both;
-    animation-timeline: view();
-    animation-range: entry 60% cover 55%;
-  }
-
-  .points li,
-  .skills > div,
-  .awards li {
-    animation: float-up linear both;
-    animation-timeline: view();
-    animation-range: entry 0% entry 90%;
-  }
-}
-
-@keyframes line-grow {
-  from {
-    transform: scaleY(0);
-  }
-}
-
-@keyframes float-up {
-  from {
-    opacity: 0;
-    transform: translateY(1.75rem);
-  }
+  font-weight: 600;
 }
 
 .table-scroll {
@@ -1085,18 +932,18 @@ td.right {
     aspect-ratio: 16 / 10;
   }
 
-  .points,
-  .awards {
-    grid-template-columns: minmax(0, 1fr);
+  .about section {
+    margin-top: 3.5rem;
   }
 
-  .points strong {
-    margin-bottom: 0.25rem;
-  }
-
-  .skills > div {
+  .about dl > div {
     grid-template-columns: minmax(0, 1fr);
     gap: 0.375rem;
+    padding: 1.5rem 0;
+  }
+
+  .about .compact > div {
+    grid-template-columns: 6.5rem minmax(0, 1fr);
   }
 
   .site-header {
@@ -1117,6 +964,16 @@ td.right {
 .rise {
   animation: rise 0.8s var(--ease) backwards;
   animation-delay: calc(var(--n) * 80ms);
+}
+
+.about.rise {
+  animation-name: fade;
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
 }
 
 @keyframes rise {

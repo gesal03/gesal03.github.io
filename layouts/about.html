@@ -1,45 +1,54 @@
 {{ define "main" }}
-<article class="about">
-  <h1 class="unseen">{{ .Title }}</h1>
-  {{ partial "cover.html" . }}
+<article class="about rise" style="--n: 1">
+  <h1>{{ .Title }}</h1>
 
-  <h2>경력</h2>
-  <ol class="career">
-    {{- range .Params.career }}
-    <li>
-      <h3>{{ .name }}</h3>
-      <p class="period">{{ .period }}</p>
-      <p>{{ .text }}</p>
-      {{- with .points }}
-      <ul class="points">
-        {{- range . }}
-        <li class="point-{{ .color }}"><strong>{{ .number }}</strong><b>{{ .title }}</b>{{ .text }}</li>
-        {{- end }}
-      </ul>
+  <section>
+    <h2>경력</h2>
+    <dl>
+      {{- range .Params.career }}
+      <div>
+        <dt>{{ .period }}</dt>
+        <dd>
+          <h3>{{ .name }}</h3>
+          <p>{{ .text }}</p>
+          {{- with .points }}
+          <ul>
+            {{- range . }}
+            <li><b>{{ .title }}</b>{{ .text }}</li>
+            {{- end }}
+          </ul>
+          {{- end }}
+        </dd>
+      </div>
       {{- end }}
-    </li>
-    {{- end }}
-  </ol>
+    </dl>
+  </section>
 
-  <h2>기술 스택</h2>
-  <dl class="skills">
-    {{- range .Params.stack }}
-    <div>
-      <dt>{{ .name }}</dt>
-      <dd>{{ range .items }}<span>{{ . }}</span> {{ end }}</dd>
-    </div>
-    {{- end }}
-  </dl>
+  <section>
+    <h2>기술 스택</h2>
+    <dl class="compact">
+      {{- range .Params.stack }}
+      <div>
+        <dt>{{ .name }}</dt>
+        <dd>{{ delimit .items ", " }}</dd>
+      </div>
+      {{- end }}
+    </dl>
+  </section>
 
-  <h2>수상</h2>
-  <ul class="awards">
-    {{- range .Params.awards }}
-    <li>
-      <span class="prize">{{ .prize }}</span>
-      <h3>{{ .name }}</h3>
-      <p class="period">{{ .date }} · {{ .host }}</p>
-    </li>
-    {{- end }}
-  </ul>
+  <section>
+    <h2>수상</h2>
+    <dl>
+      {{- range .Params.awards }}
+      <div>
+        <dt>{{ .date }}</dt>
+        <dd>
+          <h3>{{ .name }} {{ .prize }}</h3>
+          <p>{{ .host }}</p>
+        </dd>
+      </div>
+      {{- end }}
+    </dl>
+  </section>
 </article>
 {{ end }}

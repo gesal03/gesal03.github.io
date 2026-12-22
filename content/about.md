@@ -2,7 +2,6 @@
 title: 소개
 description: 미들웨어 엔지니어의 경력과 기술 스택
 layout: about
-cover: taxi
 
 career:
   - name: 미들웨어 엔지니어
@@ -11,11 +10,10 @@ career:
   - name: 스캡쳐(Scapture)
     period: 2024.06 ~ 2025
     text: 스포츠 하이라이트 자동 제작 서비스, 회원 2,500명+
-    # 숫자 카드. color는 표지에 쓰는 색 이름이다
     points:
-      - { number: 165개, title: 백엔드 서버 개발, text: API 단독 설계·구현, color: blue }
-      - { number: 80% → 3%, title: 하이라이트 제작 서버 개발, text: "CPU 사용률, OpenCV를 FFmpeg로 전환", color: coral }
-      - { number: 월 $30, title: 인프라 구축 및 운영, text: 구장마다 드는 서버 비용 절감, color: mint }
+      - { title: 백엔드 서버 개발, text: "API 약 165개 단독 설계·구현" }
+      - { title: 하이라이트 제작 서버 개발, text: "OpenCV를 FFmpeg로 전환, CPU 사용률 80%\u00a0→\u00a03%" }
+      - { title: 인프라 구축 및 운영, text: 구장마다 드는 서버 비용 월 $30 절감 }
 
 stack:
   - { name: Middleware, items: [WebLogic, Tomcat, OHS, Apache, Jennifer] }
