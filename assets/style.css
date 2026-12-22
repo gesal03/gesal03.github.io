@@ -236,6 +236,10 @@ main {
   background: #a5e0cf;
 }
 
+.cover-leak {
+  background: #9cc3ff;
+}
+
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -267,6 +271,18 @@ main {
   transform-origin: bottom;
   animation: pile 6s var(--ease) infinite;
   animation-delay: calc(var(--n) * 160ms);
+}
+
+.leak-sweep {
+  animation: leak-sweep 5s linear infinite;
+}
+
+/* 세로선이 한 칸을 지나는 시간(0.4초)만큼 뒤 칸이 늦게 사라진다 */
+.leak-freed {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: leak-freed 5s infinite;
+  animation-delay: calc(var(--n) * 0.4s);
 }
 
 .pulse-line {
@@ -336,6 +352,35 @@ main {
   }
 
   60% {
+    transform: none;
+  }
+}
+
+@keyframes leak-sweep {
+  50% {
+    opacity: 1;
+  }
+
+  52%,
+  100% {
+    opacity: 0;
+    transform: translateX(220px);
+  }
+}
+
+@keyframes leak-freed {
+  0%,
+  5% {
+    transform: none;
+  }
+
+  9%,
+  70% {
+    transform: scale(0);
+  }
+
+  78%,
+  100% {
     transform: none;
   }
 }

@@ -33,7 +33,10 @@
   <header class="site-header">
     <a class="site-name" href="/">{{ site.Title }}</a>
     <nav aria-label="주 메뉴">
-      <a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>소개</a>
+      {{- /* 소개 페이지가 초안이면 메뉴에도 나오지 않는다 */}}
+      {{- with site.GetPage "/about" }}
+      <a href="{{ .RelPermalink }}"{{ if eq $.RelPermalink .RelPermalink }} aria-current="page"{{ end }}>소개</a>
+      {{- end }}
       <a href="{{ site.Params.github }}">GitHub</a>
     </nav>
   </header>

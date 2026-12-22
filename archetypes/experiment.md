@@ -2,7 +2,7 @@
 title: "무엇을 재봤는지 보이는 제목 (제품명)"
 date: {{ .Date }}
 draft: true
-# 표지 그림: queue, timer, swap, pile, pulse 중 하나 (layouts/_partials/covers/)
+# 표지 그림: queue, timer, swap, pile, leak, pulse 중 하나 (layouts/_partials/covers/)
 cover: pulse
 summary_box:
   question: ""
