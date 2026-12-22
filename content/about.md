@@ -12,14 +12,15 @@ career:
     text: 스포츠 하이라이트 자동 제작 서비스, 회원 2,500명+
     points:
       - { title: 백엔드 서버 개발, text: "API 약 165개 단독 설계·구현" }
-      - { title: 하이라이트 제작 서버 개발, text: "OpenCV를 FFmpeg로 전환, CPU 사용률 80%\u00a0→\u00a03%" }
+      - { title: 하이라이트 제작 서버 개발, text: "OpenCV를 FFmpeg로 전환, CPU 사용률", percent: { from: 80, to: 3 } }
       - { title: 인프라 구축 및 운영, text: 구장마다 드는 서버 비용 월 $30 절감 }
 
 stack:
-  - { name: Middleware, items: [WebLogic, Tomcat, OHS, Apache, Jennifer] }
+  - { name: Middleware, items: [WebLogic, Tomcat, OHS, Apache] }
   - { name: Backend, items: [Java, Spring Boot, JPA, Python, Django, Celery] }
   - { name: Data, items: [MySQL, Redis] }
   - { name: Infra, items: [AWS, Linux, Nginx, OpenVPN] }
+  - { name: APM, items: [Jennifer] }
   - { name: Monitoring, items: [Grafana, Prometheus] }
 
 awards:
