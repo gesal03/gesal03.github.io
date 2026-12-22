@@ -168,12 +168,16 @@ main {
   max-width: none;
 }
 
-.intro {
-  padding-bottom: 2.5rem;
+.home .site-header {
+  margin-bottom: 1.5rem;
 }
 
-.intro h1 {
-  font-size: clamp(1.75rem, 5vw, 2.5rem);
+.unseen {
+  position: absolute;
+  overflow: hidden;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
 }
 
 /* 분류 버튼 */

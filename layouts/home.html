@@ -1,7 +1,6 @@
 {{ define "main" }}
-<section class="intro rise" style="--n: 0">
-  <h1>{{ site.Params.headline }}</h1>
-</section>
+{{- /* 화면에는 보이지 않고, 화면을 읽어 주는 프로그램에만 제목으로 전해진다 */}}
+<h1 class="unseen">{{ site.Title }}</h1>
 
 {{- with (where site.RegularPages "Section" "posts").ByDate.Reverse }}
 {{- $posts := . }}
