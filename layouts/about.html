@@ -1,6 +1,6 @@
 {{ define "main" }}
-<article class="about rise" style="--n: 1">
-  <h1>{{ .Title }}</h1>
+<article class="about">
+  <h1 class="rise" style="--n: 1">{{ .Title }}</h1>
 
   <section>
     <h2>경력</h2>
@@ -14,7 +14,7 @@
           {{- with .points }}
           <ul>
             {{- range . }}
-            <li><b>{{ .title }}</b>{{ .text }}</li>
+            <li><b>{{ .title }}</b>{{ .text }}{{ with .percent }} <span class="nowrap">{{ .from }}% → <span data-from="{{ .from }}">{{ .to }}%</span></span>{{ end }}</li>
             {{- end }}
           </ul>
           {{- end }}
@@ -51,4 +51,8 @@
     </dl>
   </section>
 </article>
+{{- /* 글이 보였다가 사라지지 않게, 화면에 그려지기 전에 실행한다 */}}
+{{- with resources.Get "about.js" | minify | fingerprint }}
+<script src="{{ .RelPermalink }}"></script>
+{{- end }}
 {{ end }}
