@@ -3,6 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- /* 페이지 전환을 켠다. CSS 파일을 받기 전에 읽혀야 첫 방문에서도 동작한다 */}}
+  <style>@media (prefers-reduced-motion: no-preference) { @view-transition { navigation: auto; } }</style>
   {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
   {{- $description := .Description | default .Params.summary_box.problem | default site.Params.intro }}
   <title>{{ $title }}</title>

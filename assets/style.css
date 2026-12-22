@@ -561,11 +561,7 @@ td.right {
   animation: none;
 }
 
-/* 페이지 사이를 부드럽게 넘긴다 */
-@view-transition {
-  navigation: auto;
-}
-
+/* 페이지 사이를 넘기는 속도. 켜고 끄는 규칙은 baseof.html에 있다 */
 ::view-transition-group(*) {
   animation-duration: 0.5s;
   animation-timing-function: var(--ease);
@@ -573,10 +569,6 @@ td.right {
 
 /* 기기에서 움직임 줄이기를 켠 사람에게는 모두 끈다 */
 @media (prefers-reduced-motion: reduce) {
-  @view-transition {
-    navigation: none;
-  }
-
   *,
   ::before,
   ::after {

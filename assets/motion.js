@@ -7,16 +7,21 @@
     document.querySelector("article.post") ??
     document.querySelector(`.card[href="${CSS.escape(new URL(otherUrl).pathname)}"]`);
 
-  const connect = async (transition, otherUrl) => {
+  const connect = (transition, otherUrl) => {
+    // 전환이 도중에 취소되는 것은 오류가 아니다. 페이지는 그대로 넘어간다
+    transition.ready.catch(() => {});
+    const finished = transition.finished.catch(() => {});
+
     const post = otherUrl && findPost(otherUrl);
     if (!post) return;
     const cover = post.querySelector(".cover");
     const title = post.querySelector("h1, h2");
     cover.style.viewTransitionName = "post-cover";
     title.style.viewTransitionName = "post-title";
-    await transition.finished.catch(() => {});
-    cover.style.viewTransitionName = "";
-    title.style.viewTransitionName = "";
+    finished.then(() => {
+      cover.style.viewTransitionName = "";
+      title.style.viewTransitionName = "";
+    });
   };
 
   addEventListener("pageswap", (event) => {
@@ -24,9 +29,9 @@
   });
 
   addEventListener("pagereveal", (event) => {
+    if (!event.viewTransition) return;
     const from = window.navigation?.activation?.from?.url;
-    if (!event.viewTransition || !from) return;
-    if (new URL(from).pathname.startsWith("/posts/")) document.documentElement.classList.add("returned");
+    if (from && new URL(from).pathname.startsWith("/posts/")) document.documentElement.classList.add("returned");
     connect(event.viewTransition, from);
   });
 }
