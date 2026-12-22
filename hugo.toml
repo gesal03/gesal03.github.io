@@ -1,0 +1,10 @@
+baseURL = "https://gesal03.github.io/"
+title = "gesal03 기술 블로그"
+locale = "ko-KR"
+timeZone = "Asia/Seoul"
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  headline = "장애 원인을 끝까지 찾는 미들웨어 엔지니어"
+  intro = "WebLogic, Tomcat, Apache, OHS를 쓰는 현장에서 겪은 장애와 직접 해본 실험을 기록합니다."
+  github = "https://github.com/gesal03"

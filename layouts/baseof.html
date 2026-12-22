@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
+  {{- $description := .Description | default .Params.summary_box.problem | default site.Params.intro }}
+  <title>{{ $title }}</title>
+  <meta name="description" content="{{ $description }}">
+  <meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
+  <meta property="og:description" content="{{ $description }}">
+  <meta property="og:type" content="{{ cond (eq .Section "posts") "article" "website" }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta name="color-scheme" content="light dark">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="data:,">
+  {{- with .OutputFormats.Get "rss" }}
+  <link rel="alternate" type="application/rss+xml" href="{{ .Permalink }}" title="{{ site.Title }}">
+  {{- end }}
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/pretendard@1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.css" integrity="sha384-uR1wgObmx89ZQ4VVXHdzjbDJZ1PvBK01K+E3GebmaBKdZ87qRJvBWPoPbzWeEd5T" crossorigin="anonymous">
+  {{- with resources.Get "style.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{- end }}
+</head>
+<body>
+  <a class="skip" href="#main">본문으로 바로가기</a>
+  <header class="site-header">
+    <a class="site-name" href="/">{{ site.Title }}</a>
+    <nav aria-label="주 메뉴">
+      <a href="/about/"{{ if eq .RelPermalink "/about/" }} aria-current="page"{{ end }}>소개</a>
+      <a href="{{ site.Params.github }}">GitHub</a>
+    </nav>
+  </header>
+  <main id="main">
+    {{ block "main" . }}{{ end }}
+  </main>
+  {{- if .Store.Get "hasMermaid" }}
+  <script src="https://cdn.jsdelivr.net/npm/mermaid@13.0.0/dist/mermaid.min.js" integrity="sha384-TxQHtmX41zT7+Usuq2Lc2q3Scx8O5jnvSSzQp9Gc4i6ikEsihcZ8gi3eLehP3b5F" crossorigin="anonymous"></script>
+  <script>
+    const css = getComputedStyle(document.documentElement);
+    const color = (name) => css.getPropertyValue(name).trim();
+    mermaid.initialize({
+      startOnLoad: true,
+      theme: "base",
+      themeVariables: {
+        darkMode: matchMedia("(prefers-color-scheme: dark)").matches,
+        background: color("--bg"),
+        primaryColor: color("--surface"),
+        primaryTextColor: color("--text"),
+        primaryBorderColor: color("--muted"),
+        lineColor: color("--muted"),
+        fontFamily: getComputedStyle(document.body).fontFamily,
+      },
+    });
+  </script>
+  {{- end }}
+</body>
+</html>

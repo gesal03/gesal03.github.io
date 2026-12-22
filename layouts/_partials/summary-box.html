@@ -1,0 +1,24 @@
+{{- /* 글 맨 위 "한눈에 보기". front matter의 summary_box에서 적힌 칸만 보여준다. */ -}}
+{{- $labels := slice
+  (slice "question" "궁금했던 점")
+  (slice "method" "실험 방법")
+  (slice "problem" "문제")
+  (slice "cause" "원인")
+  (slice "solution" "해결")
+  (slice "result" "결과")
+  (slice "role" "내 역할")
+  (slice "tech" "사용 기술") -}}
+{{- with .Params.summary_box }}
+<section class="summary-box" aria-labelledby="summary-box-title">
+  <h2 id="summary-box-title">한눈에 보기</h2>
+  <dl>
+    {{- $box := . }}
+    {{- range $labels }}
+    {{- $label := index . 1 }}
+    {{- with index $box (index . 0) }}
+    <div><dt>{{ $label }}</dt><dd>{{ . }}</dd></div>
+    {{- end }}
+    {{- end }}
+  </dl>
+</section>
+{{- end }}

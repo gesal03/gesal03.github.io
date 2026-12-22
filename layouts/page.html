@@ -1,0 +1,14 @@
+{{ define "main" }}
+<article>
+  <header class="page-header">
+    <h1>{{ .Title }}</h1>
+    {{- if eq .Section "posts" }}
+    {{ partial "date.html" . }}
+    {{- end }}
+  </header>
+  {{ partial "summary-box.html" . }}
+  <div class="prose">
+    {{ .Content }}
+  </div>
+</article>
+{{ end }}

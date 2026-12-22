@@ -1,0 +1,40 @@
+{{ define "main" }}
+{{- $posts := where site.RegularPages "Section" "posts" }}
+{{- $featured := first 3 (sort (where $posts "Params.featured" "gt" 0) "Params.featured") }}
+<section class="intro">
+  <h1>{{ site.Params.headline }}</h1>
+  <p>{{ site.Params.intro }}</p>
+</section>
+
+{{- with $featured }}
+<section>
+  <h2>대표 글</h2>
+  <ol class="featured">
+    {{- range . }}
+    <li>
+      <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+      {{- with .Params.summary_box.result }}
+      <p>{{ . }}</p>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+</section>
+{{- end }}
+
+<section>
+  <h2>전체 글</h2>
+  {{- with $posts.ByDate.Reverse }}
+  <ul class="all-posts">
+    {{- range . }}
+    <li>
+      <a href="{{ .RelPermalink }}">{{ .Title }}</a>
+      {{ partial "date.html" . }}
+    </li>
+    {{- end }}
+  </ul>
+  {{- else }}
+  <p>첫 글을 준비하고 있습니다.</p>
+  {{- end }}
+</section>
+{{ end }}
