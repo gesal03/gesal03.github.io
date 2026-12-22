@@ -1,0 +1,45 @@
+{{ define "main" }}
+<article class="about">
+  <h1 class="unseen">{{ .Title }}</h1>
+  {{ partial "cover.html" . }}
+
+  <h2>경력</h2>
+  <ol class="career">
+    {{- range .Params.career }}
+    <li>
+      <h3>{{ .name }}</h3>
+      <p class="period">{{ .period }}</p>
+      <p>{{ .text }}</p>
+      {{- with .points }}
+      <ul class="points">
+        {{- range . }}
+        <li class="point-{{ .color }}"><strong>{{ .number }}</strong><b>{{ .title }}</b>{{ .text }}</li>
+        {{- end }}
+      </ul>
+      {{- end }}
+    </li>
+    {{- end }}
+  </ol>
+
+  <h2>기술 스택</h2>
+  <dl class="skills">
+    {{- range .Params.stack }}
+    <div>
+      <dt>{{ .name }}</dt>
+      <dd>{{ range .items }}<span>{{ . }}</span> {{ end }}</dd>
+    </div>
+    {{- end }}
+  </dl>
+
+  <h2>수상</h2>
+  <ul class="awards">
+    {{- range .Params.awards }}
+    <li>
+      <span class="prize">{{ .prize }}</span>
+      <h3>{{ .name }}</h3>
+      <p class="period">{{ .date }} · {{ .host }}</p>
+    </li>
+    {{- end }}
+  </ul>
+</article>
+{{ end }}
