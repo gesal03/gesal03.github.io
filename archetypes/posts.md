@@ -5,7 +5,7 @@ date: {{ .Date }} # 올리는 날이 아니라 실제로 작업한 날
 draft: true
 review: true # 화면에 "초안" 표시. 다 고치면 지운다
 area: WAS # WEB 또는 WAS (목록은 hugo.toml의 areas)
-# 표지 그림: queue, timer, swap, pile, leak, shutter, crash, stall, pulse 중 하나 (layouts/_partials/covers/)
+# 표지 그림: queue, timer, swap, pile, leak, shutter, crash, stall, gate, pulse 중 하나 (layouts/_partials/covers/)
 cover: pulse
 summary_box:
   problem: ""
