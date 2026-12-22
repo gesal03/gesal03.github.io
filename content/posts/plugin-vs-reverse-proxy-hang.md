@@ -1,5 +1,5 @@
 ---
-title: "서버가 멈췄을 때 WebLogic Plug-in과 Reverse Proxy의 차이"
+title: "서버가 멈췄을 때 Plug-in과 Reverse Proxy의 차이"
 description: "Hang 상태의 서버를 두 방식이 어떻게 처리하는지 비교하고, failontimeout 설정으로 달라지는 점을 측정했다"
 date: 2026-12-22
 draft: false
@@ -55,7 +55,7 @@ flowchart TD
 
 서버가 종료된 경우에는 두 방식 모두 전환됐다. 차이는 Hang에서 크게 나타났다. Reverse Proxy는 멈춘 서버에 계속 요청을 보냈고, 그 요청은 매번 10초를 기다린 뒤 실패했다.
 
-Plug-in은 응답 대기 시간을 10초로 설정했는데 전환까지 30초가 걸렸다. 이유는 확인하지 못했다. Plug-in의 대기 시간이 설정값보다 길어질 수 있다는 것은 [WebLogic Plug-in 타임아웃이 10초를 넘긴 이유](/posts/plugin-timeout/)에서 다뤘다.
+Plug-in은 응답 대기 시간을 10초로 설정했는데 전환까지 30초가 걸렸다. 이유는 확인하지 못했다. Plug-in의 대기 시간이 설정값보다 길어질 수 있다는 것은 [Plug-in 타임아웃이 10초를 넘긴 이유](/posts/plugin-timeout/)에서 다뤘다.
 
 ## 4. Reverse Proxy는 정말 제외하지 못할까
 
