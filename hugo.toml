@@ -9,3 +9,7 @@ disableKinds = ["taxonomy", "term"]
   intro = "WebLogic, Tomcat, Apache, OHS를 쓰는 현장에서 겪은 장애와 직접 해본 실험을 기록합니다."
   searchable = false # true로 바꾸면 Google 같은 검색 결과에 나올 수 있다
   github = "https://github.com/gesal03"
+
+# 표 아래에 {.stack}처럼 클래스를 붙일 수 있게 한다
+[markup.goldmark.parser.attribute]
+block = true
