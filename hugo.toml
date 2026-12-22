@@ -12,3 +12,7 @@ disableKinds = ["taxonomy", "term"]
 # 표 아래에 {.stack}처럼 클래스를 붙일 수 있게 한다
 [markup.goldmark.parser.attribute]
 block = true
+
+# 한글 조사 앞에서 닫는 따옴표 모양이 어긋나므로 자동 변환을 끈다
+[markup.goldmark.extensions.typographer]
+disable = true

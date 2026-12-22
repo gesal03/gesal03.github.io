@@ -4,7 +4,7 @@
 {{- end }}
 <article{{ if eq .Section "posts" }} class="post"{{ end }}>
   <header class="page-header">
-    <h1>{{ .Title }}</h1>
+    <h1>{{ replace (htmlEscape .Title) "Plug-in" `<span class="nowrap">Plug-in</span>` | safeHTML }}</h1>
     {{- if eq .Section "posts" }}
     {{ partial "date.html" . }}
     {{- end }}
