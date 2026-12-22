@@ -1,7 +1,7 @@
 ---
 title: "Apache에서 AI Agent 요청 차단하기"
 description: "User-Agent로 AI Agent를 구분하고, 기존 접근 제한을 유지하면서 차단하는 설정을 테스트했다"
-date: 2026-12-22
+date: 2026-12-03
 draft: false
 area: WEB
 products: [Apache]

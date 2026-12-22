@@ -1,7 +1,7 @@
 ---
 title: "서버가 멈췄을 때 Plug-in과 Reverse Proxy의 차이"
 description: "Hang 상태의 서버를 두 방식이 어떻게 처리하는지 비교하고, failontimeout 설정으로 달라지는 점을 측정했다"
-date: 2026-12-22
+date: 2026-11-04
 draft: false
 review: true
 area: WEB
