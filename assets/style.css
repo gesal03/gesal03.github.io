@@ -304,6 +304,10 @@ main {
   background: #ffd34d;
 }
 
+.cover-gate {
+  background: #cdbdf5;
+}
+
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -368,6 +372,14 @@ main {
   transform-origin: left;
   animation: stall-line 8s var(--ease) infinite;
   animation-delay: calc(var(--n) * 0.25s);
+}
+
+.gate-pass {
+  animation: gate-pass 4s var(--ease) infinite;
+}
+
+.gate-stop {
+  animation: gate-stop 4s ease-in-out infinite;
 }
 
 .pulse-line {
@@ -524,6 +536,45 @@ main {
   98%,
   100% {
     transform: scaleX(0);
+  }
+}
+
+@keyframes gate-pass {
+  0%,
+  10% {
+    transform: none;
+  }
+
+  55%,
+  85% {
+    opacity: 1;
+    transform: translateX(168px);
+  }
+
+  92% {
+    opacity: 0;
+    transform: translateX(168px);
+  }
+
+  93% {
+    opacity: 0;
+    transform: none;
+  }
+}
+
+@keyframes gate-stop {
+  0%,
+  25% {
+    transform: none;
+  }
+
+  50% {
+    transform: translateX(74px);
+  }
+
+  70%,
+  100% {
+    transform: none;
   }
 }
 
