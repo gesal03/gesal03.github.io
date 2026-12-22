@@ -1,6 +1,0 @@
-{{- /* 아직 정하지 않은 내용. 내 PC의 미리보기에만 보이고, 배포되는 블로그에는 나오지 않는다. */ -}}
-{{- if not hugo.IsProduction -}}
-<div class="todo">
-{{ .Inner | .Page.RenderString (dict "display" "block") }}
-</div>
-{{- end -}}
