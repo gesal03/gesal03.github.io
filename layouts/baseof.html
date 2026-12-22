@@ -8,6 +8,9 @@
   {{- $title := cond .IsHome site.Title (printf "%s | %s" .Title site.Title) }}
   {{- $description := .Description | default .Params.summary_box.problem | default site.Params.intro }}
   <title>{{ $title }}</title>
+  {{- if not site.Params.searchable }}
+  <meta name="robots" content="noindex, nofollow">
+  {{- end }}
   <meta name="description" content="{{ $description }}">
   <meta property="og:title" content="{{ cond .IsHome site.Title .Title }}">
   <meta property="og:description" content="{{ $description }}">

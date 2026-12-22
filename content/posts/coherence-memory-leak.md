@@ -1,6 +1,6 @@
 ---
 title: "Full GC를 해도 줄지 않는 메모리, 객체 44만 개의 누수를 찾아 패치하기까지 (WebLogic, Coherence)"
-date: 2026-12-22
+date: 2026-09-15
 draft: false
 cover: leak
 summary_box:

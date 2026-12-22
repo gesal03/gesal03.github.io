@@ -7,4 +7,5 @@ disableKinds = ["taxonomy", "term"]
 [params]
   headline = "장애 원인을 끝까지 찾는 미들웨어 엔지니어"
   intro = "WebLogic, Tomcat, Apache, OHS를 쓰는 현장에서 겪은 장애와 직접 해본 실험을 기록합니다."
+  searchable = false # true로 바꾸면 Google 같은 검색 결과에 나올 수 있다
   github = "https://github.com/gesal03"

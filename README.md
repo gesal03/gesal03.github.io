@@ -33,7 +33,10 @@ hugo new content --kind experiment posts/my-test.md    # 실험 글
 hugo server -D                                         # 초안까지 미리보기
 ```
 
-- `draft: true`인 글은 배포되지 않습니다. 공개할 때 `false`로 바꿉니다.
+- `draft: true`인 글은 배포되지 않습니다. 올릴 때 `false`로 바꿉니다.
+- `review: true`인 글은 배포되지만 날짜 옆에 "초안"이라고 표시됩니다.
+- `date`에는 올리는 날이 아니라 실제로 작업한 날을 적습니다.
+- `hugo.toml`의 `searchable`이 `false`인 동안에는 검색 결과에 나오지 않습니다. 주소를 아는 사람은 볼 수 있습니다.
 - `summary_box`의 `result`는 첫 화면 카드에서 제목 아래에도 나옵니다.
 - `cover`에 표지 그림 이름을 적습니다. 새 그림은 `layouts/_partials/covers/`에 SVG로 추가하고, 배경색과 움직임은 `assets/style.css`에 적습니다.
 - 본문 그림은 `mermaid` 코드 블록으로 그립니다. 휴대폰에서도 읽히게 세로 방향(`flowchart TD`)을 씁니다.
