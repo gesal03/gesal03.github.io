@@ -5,7 +5,6 @@ timeZone = "Asia/Seoul"
 disableKinds = ["taxonomy", "term"]
 
 [params]
-  headline = "Middleware Engineer" # 첫 화면 제목이자 링크를 공유할 때의 설명
   searchable = false # true로 바꾸면 Google 같은 검색 결과에 나올 수 있다
   areas = ["WEB", "WAS"] # 첫 화면의 분류 버튼. 글이 없는 분류는 나오지 않는다
   github = "https://github.com/gesal03"
