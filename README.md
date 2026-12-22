@@ -9,14 +9,12 @@
 | 위치 | 내용 |
 |---|---|
 | `content/posts/` | 글. 파일 하나가 글 하나 |
-| `content/about.md` | 소개 페이지 |
 | `archetypes/` | 글 양식. `posts`는 장애 분석, `experiment`는 실험 |
 | `layouts/` | HTML 틀 |
 | `assets/style.css` | 디자인과 등장 효과 |
 | `assets/motion.js` | 누른 카드의 표지와 제목이 글 화면으로 이어지는 화면 전환 |
-| `assets/about.js` | 소개 페이지의 줄이 차례로 나타나는 효과 |
 | `assets/filter.js` | 첫 화면에서 분류별로 카드 골라 보기 |
-| `hugo.toml` | 블로그 이름, 소개 문장 등 설정 |
+| `hugo.toml` | 블로그 이름, 설정 |
 | `.github/workflows/deploy.yml` | 자동 배포 |
 
 ## 배포 흐름

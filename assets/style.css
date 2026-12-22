@@ -764,131 +764,6 @@ pre.mermaid:not([data-processed]) {
   visibility: hidden;
 }
 
-/* 소개. 왼쪽 좁은 칸에 날짜나 분류, 오른쪽에 내용을 둔다 */
-.about h1 {
-  margin-top: 1rem;
-  font-size: clamp(2.25rem, 1.8rem + 2vw, 3rem);
-}
-
-.about section {
-  margin-top: 4.5rem;
-}
-
-.about h2 {
-  position: relative;
-  margin: 0;
-  padding-bottom: 0.875rem;
-  font-size: 1.125rem;
-}
-
-.about h2::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 0;
-  height: 1px;
-  background: var(--text);
-}
-
-.about h3 {
-  margin: 0;
-  font-size: 1.125rem;
-}
-
-.about :is(dl, dd, ul, p) {
-  margin: 0;
-  padding: 0;
-  list-style: none;
-}
-
-.about dl > div {
-  display: grid;
-  grid-template-columns: 9.5rem minmax(0, 1fr);
-  padding: 1.75rem 0;
-  border-bottom: 1px solid var(--line);
-}
-
-.about dl > div:last-child {
-  border-bottom: 0;
-}
-
-.about .compact > div {
-  padding: 0.875rem 0;
-}
-
-.about dt,
-.about p {
-  color: var(--muted);
-}
-
-.about dt {
-  font-variant-numeric: tabular-nums;
-}
-
-.about ul {
-  margin-top: 1.25rem;
-}
-
-.about li + li {
-  margin-top: 0.875rem;
-}
-
-.about b {
-  display: block;
-  font-weight: 600;
-}
-
-/* 제목 아래 선이 그어지고 줄이 차례로 올라온다 (about.js) */
-.animated :is(h2, dl > div) {
-  opacity: 0;
-  transition:
-    opacity 0.7s var(--ease),
-    transform 0.7s var(--ease);
-  transition-delay: calc(var(--order, 0) * 80ms);
-}
-
-.animated dl > div {
-  transform: translateY(1rem);
-}
-
-.animated h2::after {
-  transform: scaleX(0);
-  transform-origin: left;
-  transition: transform 1.1s var(--ease);
-  transition-delay: calc(var(--order, 0) * 80ms);
-}
-
-.animated .shown {
-  opacity: 1;
-  transform: none;
-}
-
-.animated .shown::after {
-  transform: none;
-}
-
-@media (hover: hover) {
-  .about :is(dt, dd) {
-    transition:
-      color 0.3s,
-      transform 0.4s var(--ease);
-  }
-
-  .about dl > div:hover dt {
-    color: var(--text);
-  }
-
-  .about dl > div:hover dd {
-    transform: translateX(0.375rem);
-  }
-}
-
-@media print {
-  .animated :is(h2, dl > div) {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 .table-scroll {
   margin-bottom: 1.5rem;
   overflow-x: auto;
@@ -992,20 +867,6 @@ td.right {
     aspect-ratio: 16 / 10;
   }
 
-  .about section {
-    margin-top: 3.5rem;
-  }
-
-  .about dl > div {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0.375rem;
-    padding: 1.5rem 0;
-  }
-
-  .about .compact > div {
-    grid-template-columns: 6.5rem minmax(0, 1fr);
-  }
-
   .site-header {
     gap: 1rem;
     margin-bottom: 1.5rem;
@@ -1024,16 +885,6 @@ td.right {
 .rise {
   animation: rise 0.8s var(--ease) backwards;
   animation-delay: calc(var(--n) * 80ms);
-}
-
-.about .rise {
-  animation-name: fade;
-}
-
-@keyframes fade {
-  from {
-    opacity: 0;
-  }
 }
 
 @keyframes rise {
