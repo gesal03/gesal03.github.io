@@ -1,8 +1,10 @@
 ---
-title: "증상과 해결이 보이는 제목 (제품명)"
+title: "무엇을 해결했는지 보이는 짧은 제목"
+description: "" # 링크를 공유할 때 나오는 한 줄 설명
 date: {{ .Date }} # 올리는 날이 아니라 실제로 작업한 날
 draft: true
 review: true # 화면에 "초안" 표시. 다 고치면 지운다
+area: WAS # WEB 또는 WAS (목록은 hugo.toml의 areas)
 # 표지 그림: queue, timer, swap, pile, leak, shutter, crash, stall, pulse 중 하나 (layouts/_partials/covers/)
 cover: pulse
 summary_box:

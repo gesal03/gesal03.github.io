@@ -1,8 +1,10 @@
 ---
-title: "OPatch 중단과 Tomcat javacore 발생의 원인: IBM JDK의 JIT 컴파일러 크래시"
+title: "IBM JDK JIT 컴파일러 크래시 우회하기"
+description: "OPatch와 Tomcat에서 발생한 크래시를 `-Xjit:exclude`로 우회했다"
 date: 2026-12-04
 draft: false
 review: true
+area: WAS
 cover: crash
 summary_box:
   problem: OPatch가 패치 중 dump를 남기고 중단됐고, 다른 시스템의 Tomcat은 기동 후 javacore를 남겼다

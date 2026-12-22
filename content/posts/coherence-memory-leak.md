@@ -1,8 +1,10 @@
 ---
-title: "WebLogic에서 Full GC 후에도 Heap이 회수되지 않은 원인: Coherence MapEvent 객체 누수"
+title: "Full GC 후에도 메모리가 줄지 않은 이유"
+description: "GC 로그와 dump로 Coherence MapEvent 객체 누수를 찾아 패치했다"
 date: 2026-09-15
 draft: false
 review: true
+area: WAS
 cover: leak
 summary_box:
   problem: Full GC 후에도 Heap이 회수되지 않아 서버를 재기동해야 했다. 회수율 72.4% → 0.4%
