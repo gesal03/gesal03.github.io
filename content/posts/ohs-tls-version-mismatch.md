@@ -3,7 +3,6 @@ title: "OHS 업그레이드 후 HTTPS 호출이 실패한 이유"
 description: "SSLProtocol ALL이 허용하는 TLS 버전이 12.2.1.2와 12.2.1.4에서 다르다는 것을 재현하고, 양쪽의 해결 방법을 비교했다"
 date: 2026-12-23
 draft: false
-review: true
 area: WEB
 products: [OHS, WebLogic]
 cover: narrow
