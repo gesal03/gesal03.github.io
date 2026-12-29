@@ -327,6 +327,10 @@ main {
   background: #9cc3ff;
 }
 
+.cover-narrow {
+  background: #ffd34d;
+}
+
 .cover-pulse {
   background: #cdbdf5;
 }
@@ -403,6 +407,11 @@ main {
 
 .detour-ball {
   animation: detour 5s var(--ease) infinite;
+}
+
+.narrow-out {
+  transform-origin: 0 144px;
+  animation: narrow-out 5s var(--ease) infinite;
 }
 
 .pulse-line {
@@ -598,6 +607,19 @@ main {
   70%,
   100% {
     transform: none;
+  }
+}
+
+@keyframes narrow-out {
+  0%,
+  20%,
+  100% {
+    transform: none;
+  }
+
+  45%,
+  80% {
+    transform: scaleY(0);
   }
 }
 
